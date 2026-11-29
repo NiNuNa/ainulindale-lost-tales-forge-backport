@@ -1,5 +1,6 @@
 package com.ninuna.losttales.client.chat;
 
+import com.ninuna.losttales.TranslatorIsolation;
 import com.ninuna.losttales.chat.ChatChannel;
 import com.ninuna.losttales.client.window.MenuWindow;
 import com.ninuna.losttales.client.window.PageHelp;
@@ -18,6 +19,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import net.minecraft.util.StringTranslate;
+import org.junit.ClassRule;
 import org.junit.Test;
 import org.lwjgl.input.Keyboard;
 
@@ -36,6 +38,10 @@ import static org.junit.Assert.assertTrue;
  * file.
  */
 public final class ChatShortcutsTest {
+    @ClassRule
+    public static final TranslatorIsolation TRANSLATOR =
+            new TranslatorIsolation();
+
     private static final String MOD_KEY = "gui.losttales.";
 
     private static List<MenuWindow.Entry> rows() {

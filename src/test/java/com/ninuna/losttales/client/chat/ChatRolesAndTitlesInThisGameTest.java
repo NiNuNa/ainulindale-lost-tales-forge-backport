@@ -1,5 +1,6 @@
 package com.ninuna.losttales.client.chat;
 
+import com.ninuna.losttales.TranslatorIsolation;
 import com.ninuna.losttales.character.sync.CharacterAppearance;
 import com.ninuna.losttales.chat.ChatAccountRole;
 import com.ninuna.losttales.chat.ChatChannel;
@@ -25,6 +26,7 @@ import net.minecraft.util.IChatComponent;
 import net.minecraft.util.StringTranslate;
 import org.junit.After;
 import org.junit.Before;
+import org.junit.ClassRule;
 import org.junit.Test;
 
 import static org.junit.Assert.assertEquals;
@@ -42,6 +44,10 @@ import static org.junit.Assert.assertTrue;
  * by, or by its id, which reads the same in every language.
  */
 public final class ChatRolesAndTitlesInThisGameTest {
+    @ClassRule
+    public static final TranslatorIsolation TRANSLATOR =
+            new TranslatorIsolation();
+
     private static final Charset UTF_8 = Charset.forName("UTF-8");
     private static final String OPERATOR_KEY = "chat.losttales.role.operator";
     private static final String UNALIGNED_KEY = "lotr.faction.UNALIGNED.name";

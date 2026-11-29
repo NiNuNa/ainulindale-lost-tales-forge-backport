@@ -1,5 +1,6 @@
 package com.ninuna.losttales.client.chat;
 
+import com.ninuna.losttales.TranslatorIsolation;
 import com.ninuna.losttales.util.EnglishWords;
 import com.ninuna.losttales.util.LostTalesLangFile;
 import java.io.ByteArrayInputStream;
@@ -8,6 +9,7 @@ import java.util.Arrays;
 import java.util.Calendar;
 import net.minecraft.util.StringTranslate;
 import org.junit.After;
+import org.junit.ClassRule;
 import org.junit.Test;
 
 import static org.junit.Assert.assertEquals;
@@ -20,6 +22,10 @@ import static org.junit.Assert.assertTrue;
  * what the pattern writes, with no half of the day where it has none.
  */
 public final class ChatTimestampPatternsTest {
+    @ClassRule
+    public static final TranslatorIsolation TRANSLATOR =
+            new TranslatorIsolation();
+
     private static final Charset UTF_8 = Charset.forName("UTF-8");
 
     /** The English lines of the patterns, as the lang file has them. */

@@ -1,5 +1,6 @@
 package com.ninuna.losttales.quest;
 
+import com.ninuna.losttales.TranslatorIsolation;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedHashMap;
@@ -7,6 +8,7 @@ import java.util.List;
 import java.util.Map;
 import net.minecraft.util.StringTranslate;
 import org.junit.BeforeClass;
+import org.junit.ClassRule;
 import org.junit.Test;
 
 import static org.junit.Assert.assertEquals;
@@ -19,6 +21,10 @@ import static org.junit.Assert.assertTrue;
  * meta. No item is registered here, so each is named by its id.
  */
 public final class LostTalesQuestItemSpecTest {
+
+    @ClassRule
+    public static final TranslatorIsolation TRANSLATOR =
+            new TranslatorIsolation();
 
     @BeforeClass
     public static void loadTheModsWords() {

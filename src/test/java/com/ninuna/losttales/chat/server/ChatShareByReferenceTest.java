@@ -1,5 +1,6 @@
 package com.ninuna.losttales.chat.server;
 
+import com.ninuna.losttales.TranslatorIsolation;
 import com.ninuna.losttales.chat.share.ChatShareKind;
 import com.ninuna.losttales.chat.share.ChatShareReference;
 import com.ninuna.losttales.chat.share.ChatShareTokenParser;
@@ -10,6 +11,7 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.StringTranslate;
 import org.junit.After;
+import org.junit.ClassRule;
 import org.junit.Test;
 
 import static org.junit.Assert.assertEquals;
@@ -23,6 +25,10 @@ import static org.junit.Assert.assertSame;
  * a player whose game reads German shares as surely as one in English.
  */
 public final class ChatShareByReferenceTest {
+    @ClassRule
+    public static final TranslatorIsolation TRANSLATOR =
+            new TranslatorIsolation();
+
     private static final Charset UTF_8 = Charset.forName("UTF-8");
     private static final String NAME_KEY = "item.losttalesShareTestStick.name";
 

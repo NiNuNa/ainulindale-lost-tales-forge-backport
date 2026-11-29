@@ -1,5 +1,6 @@
 package com.ninuna.losttales.mapmarker;
 
+import com.ninuna.losttales.TranslatorIsolation;
 import com.ninuna.losttales.client.mapmarker.LostTalesMapMarkerData;
 import com.ninuna.losttales.network.packet.LostTalesMapMarkerSnapshotPacket;
 import com.ninuna.losttales.network.packet.LostTalesQuestSyncPacket;
@@ -18,6 +19,7 @@ import net.minecraft.util.IChatComponent;
 import net.minecraft.util.StringTranslate;
 import org.junit.After;
 import org.junit.Before;
+import org.junit.ClassRule;
 import org.junit.Test;
 
 import static org.junit.Assert.assertEquals;
@@ -32,6 +34,10 @@ import static org.junit.Assert.assertTrue;
  * a name someone gave a marker stays as written.
  */
 public final class LostTalesMapMarkerNamedAfterTest {
+    @ClassRule
+    public static final TranslatorIsolation TRANSLATOR =
+            new TranslatorIsolation();
+
     private static final Charset UTF_8 = Charset.forName("UTF-8");
     private static final List<String> KEYS = Arrays.asList(
             LostTalesMapMarkerNamedAfter.WAYSTONE_NAME_KEY,

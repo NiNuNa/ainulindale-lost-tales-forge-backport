@@ -1,5 +1,6 @@
 package com.ninuna.losttales.gui.screen.missive;
 
+import com.ninuna.losttales.TranslatorIsolation;
 import com.ninuna.losttales.quest.missive.LostTalesMissiveData;
 import com.ninuna.losttales.quest.missive.LostTalesMissiveObjectiveData;
 import com.ninuna.losttales.quest.missive.MissiveNotice;
@@ -12,6 +13,7 @@ import java.util.List;
 import java.util.Map;
 import net.minecraft.util.StringTranslate;
 import org.junit.BeforeClass;
+import org.junit.ClassRule;
 import org.junit.Test;
 
 import static org.junit.Assert.assertEquals;
@@ -25,6 +27,10 @@ import static org.junit.Assert.assertTrue;
  * player, the arrows' walk, and the time each notice has left.
  */
 public final class MissiveNoticeListTest {
+
+    @ClassRule
+    public static final TranslatorIsolation TRANSLATOR =
+            new TranslatorIsolation();
 
     /**
      * The words a game in English reads the letters in: the mod's own

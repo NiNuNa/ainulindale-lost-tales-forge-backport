@@ -1,5 +1,6 @@
 package com.ninuna.losttales.quest.missive;
 
+import com.ninuna.losttales.TranslatorIsolation;
 import com.ninuna.losttales.quest.LostTalesQuestDefinition;
 import com.ninuna.losttales.quest.LostTalesQuestObjectiveDefinition;
 import com.ninuna.losttales.quest.LostTalesQuestParams;
@@ -19,6 +20,7 @@ import net.minecraft.util.IChatComponent;
 import net.minecraft.util.StringTranslate;
 import org.junit.After;
 import org.junit.Before;
+import org.junit.ClassRule;
 import org.junit.Test;
 
 import static org.junit.Assert.assertEquals;
@@ -34,6 +36,10 @@ import static org.junit.Assert.assertTrue;
  * the generator once wrote them.
  */
 public final class MissiveWordsTest {
+    @ClassRule
+    public static final TranslatorIsolation TRANSLATOR =
+            new TranslatorIsolation();
+
     private static final Charset UTF_8 = Charset.forName("UTF-8");
 
     /** The bundled templates, as a server loads them, every item there (QUEST-42). */

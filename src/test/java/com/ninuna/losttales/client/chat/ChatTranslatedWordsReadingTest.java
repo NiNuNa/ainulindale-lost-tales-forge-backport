@@ -1,5 +1,6 @@
 package com.ninuna.losttales.client.chat;
 
+import com.ninuna.losttales.TranslatorIsolation;
 import com.ninuna.losttales.chat.ChatChannel;
 import com.ninuna.losttales.chat.ChatNamedPlayer;
 import com.ninuna.losttales.chat.ChatReplyReference;
@@ -14,6 +15,7 @@ import java.util.UUID;
 import net.minecraft.util.StringTranslate;
 import org.junit.After;
 import org.junit.Before;
+import org.junit.ClassRule;
 import org.junit.Test;
 
 import static org.junit.Assert.assertEquals;
@@ -25,6 +27,10 @@ import static org.junit.Assert.assertEquals;
  * A Discord member's line never keeps its component once read.
  */
 public final class ChatTranslatedWordsReadingTest {
+    @ClassRule
+    public static final TranslatorIsolation TRANSLATOR =
+            new TranslatorIsolation();
+
     private static final String STICKER_KEY = "chat.losttales.words.discord_sticker";
     private static final String STICKER_BODY = "{\"text\":\"\",\"extra\":[{\"text\":\"look \"},"
             + "{\"translate\":\"" + STICKER_KEY + "\",\"with\":[\"Wave\"]}]}";

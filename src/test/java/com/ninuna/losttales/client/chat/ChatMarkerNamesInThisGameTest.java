@@ -1,5 +1,6 @@
 package com.ninuna.losttales.client.chat;
 
+import com.ninuna.losttales.TranslatorIsolation;
 import com.ninuna.losttales.chat.share.ChatShareKind;
 import com.ninuna.losttales.chat.share.ChatShareTokenParser;
 import com.ninuna.losttales.client.mapmarker.LostTalesMapMarkerData;
@@ -12,6 +13,7 @@ import java.util.List;
 import net.minecraft.util.StringTranslate;
 import org.junit.After;
 import org.junit.Before;
+import org.junit.ClassRule;
 import org.junit.Test;
 
 import static org.junit.Assert.assertEquals;
@@ -24,6 +26,10 @@ import static org.junit.Assert.assertTrue;
  * picker's search answers to both and to the id.
  */
 public final class ChatMarkerNamesInThisGameTest {
+    @ClassRule
+    public static final TranslatorIsolation TRANSLATOR =
+            new TranslatorIsolation();
+
     private static final Charset UTF_8 = Charset.forName("UTF-8");
     private static final String KEY = "lotr.waypoint.LOSTTALES_MOSSY_CAVE";
 

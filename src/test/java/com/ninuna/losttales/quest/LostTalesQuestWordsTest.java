@@ -3,6 +3,7 @@ package com.ninuna.losttales.quest;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import com.ninuna.losttales.TranslatorIsolation;
 import com.ninuna.losttales.util.EnglishWords;
 import com.ninuna.losttales.util.LostTalesLangFile;
 import java.io.ByteArrayInputStream;
@@ -20,6 +21,7 @@ import net.minecraft.util.IChatComponent;
 import net.minecraft.util.StringTranslate;
 import org.junit.After;
 import org.junit.BeforeClass;
+import org.junit.ClassRule;
 import org.junit.Test;
 
 import static org.junit.Assert.assertEquals;
@@ -34,6 +36,10 @@ import static org.junit.Assert.assertTrue;
  * names a bundled quest by a translation each reader's game words.
  */
 public final class LostTalesQuestWordsTest {
+    @ClassRule
+    public static final TranslatorIsolation TRANSLATOR =
+            new TranslatorIsolation();
+
     private static final Charset UTF_8 = Charset.forName("UTF-8");
     private static final String NIA = "losttales:tutorial/meet_nia";
     private static final String PREFIX = "quest.losttales.tutorial.meet_nia";

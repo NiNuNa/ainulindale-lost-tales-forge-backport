@@ -1,5 +1,6 @@
 package com.ninuna.losttales.client.input;
 
+import com.ninuna.losttales.TranslatorIsolation;
 import com.ninuna.losttales.util.EnglishWords;
 import com.ninuna.losttales.util.LostTalesLangFile;
 import java.io.ByteArrayInputStream;
@@ -9,6 +10,7 @@ import java.util.List;
 import net.minecraft.util.StringTranslate;
 import org.junit.After;
 import org.junit.Before;
+import org.junit.ClassRule;
 import org.junit.Test;
 import org.lwjgl.input.Keyboard;
 
@@ -21,6 +23,10 @@ import static org.junit.Assert.assertTrue;
  * the keyboard.
  */
 public final class LostTalesKeyNamesTest {
+    @ClassRule
+    public static final TranslatorIsolation TRANSLATOR =
+            new TranslatorIsolation();
+
     private static final Charset UTF_8 = Charset.forName("UTF-8");
     private static final List<String> KEYS = Arrays.asList(
             LostTalesInputBinding.NAME_PREFIX + "left_shift",

@@ -1,5 +1,6 @@
 package com.ninuna.losttales.compat.discord;
 
+import com.ninuna.losttales.TranslatorIsolation;
 import com.ninuna.losttales.chat.ChatMessageValidator;
 import com.ninuna.losttales.chat.ChatTranslatedWords;
 import com.ninuna.losttales.util.EnglishWords;
@@ -15,6 +16,7 @@ import java.util.Map;
 import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.IChatComponent;
 import net.minecraft.util.StringTranslate;
+import org.junit.ClassRule;
 import org.junit.Test;
 
 import static org.junit.Assert.assertEquals;
@@ -22,6 +24,10 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 public final class DiscordMessageSanitizerTest {
+
+    @ClassRule
+    public static final TranslatorIsolation TRANSLATOR =
+            new TranslatorIsolation();
 
     @Test
     public void discordMarkupIsSpelledOutAndLinesAreFlattened() {

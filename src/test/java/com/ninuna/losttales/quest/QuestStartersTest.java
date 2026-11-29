@@ -1,5 +1,6 @@
 package com.ninuna.losttales.quest;
 
+import com.ninuna.losttales.TranslatorIsolation;
 import com.ninuna.losttales.item.LostTalesItemQuestStarter;
 import com.ninuna.losttales.quest.missive.MissiveSeal;
 import com.ninuna.losttales.quest.missive.MissiveWords;
@@ -16,6 +17,7 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.StringTranslate;
 import org.junit.After;
 import org.junit.BeforeClass;
+import org.junit.ClassRule;
 import org.junit.Test;
 
 import static org.junit.Assert.assertEquals;
@@ -32,6 +34,10 @@ import static org.junit.Assert.assertTrue;
  * quest's from the words its operator wrote, which the starter carries.
  */
 public final class QuestStartersTest {
+    @ClassRule
+    public static final TranslatorIsolation TRANSLATOR =
+            new TranslatorIsolation();
+
     private static final Charset UTF_8 = Charset.forName("UTF-8");
     private static final String NOTE = "losttales:tutorial/starter_note";
     private static final List<String> GERMAN_KEYS = Arrays.asList(

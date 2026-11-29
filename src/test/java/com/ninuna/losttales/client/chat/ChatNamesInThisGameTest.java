@@ -1,5 +1,6 @@
 package com.ninuna.losttales.client.chat;
 
+import com.ninuna.losttales.TranslatorIsolation;
 import com.ninuna.losttales.chat.ChatChannel;
 import com.ninuna.losttales.chat.ChatNames;
 import com.ninuna.losttales.chat.ChatNarrator;
@@ -16,6 +17,7 @@ import java.util.List;
 import net.minecraft.util.StringTranslate;
 import org.junit.After;
 import org.junit.Before;
+import org.junit.ClassRule;
 import org.junit.Test;
 
 import static org.junit.Assert.assertEquals;
@@ -30,6 +32,10 @@ import static org.junit.Assert.assertTrue;
  * are.
  */
 public final class ChatNamesInThisGameTest {
+    @ClassRule
+    public static final TranslatorIsolation TRANSLATOR =
+            new TranslatorIsolation();
+
     private static final Charset UTF_8 = Charset.forName("UTF-8");
     private static final String UNALIGNED_KEY = "lotr.faction.UNALIGNED.name";
     private static final List<String> KEYS = Arrays.asList(

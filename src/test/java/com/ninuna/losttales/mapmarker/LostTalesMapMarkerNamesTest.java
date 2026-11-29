@@ -1,5 +1,6 @@
 package com.ninuna.losttales.mapmarker;
 
+import com.ninuna.losttales.TranslatorIsolation;
 import com.ninuna.losttales.util.EnglishWords;
 import com.ninuna.losttales.util.LostTalesLangFile;
 import java.io.ByteArrayInputStream;
@@ -9,6 +10,7 @@ import java.util.List;
 import net.minecraft.util.StringTranslate;
 import org.junit.After;
 import org.junit.Before;
+import org.junit.ClassRule;
 import org.junit.Test;
 
 import static org.junit.Assert.assertEquals;
@@ -22,6 +24,10 @@ import static org.junit.Assert.assertTrue;
  * and a marker with no line keeps the words it was given.
  */
 public final class LostTalesMapMarkerNamesTest {
+    @ClassRule
+    public static final TranslatorIsolation TRANSLATOR =
+            new TranslatorIsolation();
+
     private static final Charset UTF_8 = Charset.forName("UTF-8");
     private static final String MOSSY_CAVE = "losttales:mossy_cave";
     private static final String MOSSY_CAVE_KEY = "lotr.waypoint.LOSTTALES_MOSSY_CAVE";

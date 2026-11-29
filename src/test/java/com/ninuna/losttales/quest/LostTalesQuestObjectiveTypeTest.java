@@ -1,10 +1,12 @@
 package com.ninuna.losttales.quest;
 
+import com.ninuna.losttales.TranslatorIsolation;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import net.minecraft.util.StringTranslate;
 import org.junit.BeforeClass;
+import org.junit.ClassRule;
 import org.junit.Test;
 
 import static org.junit.Assert.assertEquals;
@@ -18,6 +20,10 @@ import static org.junit.Assert.assertTrue;
  * somebody — are answered here and nowhere else.
  */
 public final class LostTalesQuestObjectiveTypeTest {
+
+    @ClassRule
+    public static final TranslatorIsolation TRANSLATOR =
+            new TranslatorIsolation();
 
     /** The mod's own words, as a game loads them from its lang file. */
     @BeforeClass

@@ -1,5 +1,6 @@
 package com.ninuna.losttales.quest;
 
+import com.ninuna.losttales.TranslatorIsolation;
 import com.ninuna.losttales.chat.share.ChatQuestCard;
 import com.ninuna.losttales.chat.share.ChatShowcase;
 import com.ninuna.losttales.quest.player.LostTalesQuestPlayerData;
@@ -12,6 +13,7 @@ import java.util.List;
 import net.minecraft.util.StringTranslate;
 import org.junit.After;
 import org.junit.BeforeClass;
+import org.junit.ClassRule;
 import org.junit.Test;
 
 import static org.junit.Assert.assertEquals;
@@ -26,6 +28,10 @@ import static org.junit.Assert.assertTrue;
  * word as the server once wrote it.
  */
 public final class LostTalesQuestShareCardTest {
+    @ClassRule
+    public static final TranslatorIsolation TRANSLATOR =
+            new TranslatorIsolation();
+
     private static final Charset UTF_8 = Charset.forName("UTF-8");
     private static final String NIA = "losttales:tutorial/meet_nia";
     private static final String TITLE_KEY = "quest.losttales.tutorial.meet_nia.title";

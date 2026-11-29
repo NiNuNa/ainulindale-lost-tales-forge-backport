@@ -3,6 +3,7 @@ package com.ninuna.losttales.client.mapmarker;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 
+import com.ninuna.losttales.TranslatorIsolation;
 import com.ninuna.losttales.util.LostTalesLangFile;
 import java.io.ByteArrayInputStream;
 import java.nio.charset.Charset;
@@ -14,9 +15,14 @@ import java.util.List;
 import java.util.Map;
 import net.minecraft.util.StringTranslate;
 import org.junit.Before;
+import org.junit.ClassRule;
 import org.junit.Test;
 
 public final class LostTalesMapSearchPromptTest {
+    @ClassRule
+    public static final TranslatorIsolation TRANSLATOR =
+            new TranslatorIsolation();
+
     /** The name each test entry was made with. */
     private static final Map<LostTalesMapSearchPrompt.Entry, String> NAMES =
             new IdentityHashMap<LostTalesMapSearchPrompt.Entry, String>();

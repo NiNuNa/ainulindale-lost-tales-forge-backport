@@ -1,5 +1,6 @@
 package com.ninuna.losttales.quest;
 
+import com.ninuna.losttales.TranslatorIsolation;
 import com.ninuna.losttales.quest.progress.LostTalesQuestHistoryEntry;
 import java.util.Arrays;
 import java.util.Collections;
@@ -7,6 +8,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import net.minecraft.util.StringTranslate;
 import org.junit.BeforeClass;
+import org.junit.ClassRule;
 import org.junit.Test;
 
 import static org.junit.Assert.assertEquals;
@@ -18,6 +20,10 @@ import static org.junit.Assert.assertTrue;
  * rewards by name, and the one rule for taking a quest again.
  */
 public final class LostTalesQuestTextTest {
+
+    @ClassRule
+    public static final TranslatorIsolation TRANSLATOR =
+            new TranslatorIsolation();
 
     @BeforeClass
     public static void loadTheModsWords() {

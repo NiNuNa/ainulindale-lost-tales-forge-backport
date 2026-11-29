@@ -1,5 +1,6 @@
 package com.ninuna.losttales.client.mapmarker;
 
+import com.ninuna.losttales.TranslatorIsolation;
 import com.ninuna.losttales.mapmarker.LostTalesMapMarkerSource;
 import com.ninuna.losttales.util.LostTalesLangFile;
 import java.io.ByteArrayInputStream;
@@ -10,6 +11,7 @@ import java.util.List;
 import net.minecraft.util.StringTranslate;
 import org.junit.After;
 import org.junit.Before;
+import org.junit.ClassRule;
 import org.junit.Test;
 
 import static org.junit.Assert.assertEquals;
@@ -21,6 +23,10 @@ import static org.junit.Assert.assertTrue;
  * the place by either and by its id.
  */
 public final class LostTalesMapMarkerNamesInThisGameTest {
+    @ClassRule
+    public static final TranslatorIsolation TRANSLATOR =
+            new TranslatorIsolation();
+
     private static final Charset UTF_8 = Charset.forName("UTF-8");
     private static final String KEY = "lotr.waypoint.LOSTTALES_MOSSY_CAVE";
     private static final List<String> KEYS = Arrays.asList(KEY, KEY + ".info");
