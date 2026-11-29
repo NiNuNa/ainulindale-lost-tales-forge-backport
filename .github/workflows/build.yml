@@ -13,6 +13,8 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  # Lets release.yml run this build too.
+  workflow_call:
 
 permissions:
   contents: read
@@ -33,6 +35,9 @@ jobs:
     steps:
       - name: Check out the mod
         uses: actions/checkout@v5
+        with:
+          # build.gradle reads the version from the tags, so fetch all of them.
+          fetch-depth: 0
 
       # Secrets never reach pull requests from forks, so those skip the build
       # with a warning. Anywhere else a missing key is a setup fault.
