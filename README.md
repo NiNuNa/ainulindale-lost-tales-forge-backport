@@ -53,9 +53,18 @@ Both LOTR and GeckoLib are hard dependencies. The game will not start without th
 ## Continuous integration
 
 `.github/workflows/build.yml` builds the mod on Java 8 and runs the unit tests on every push
-to `main`, every pull request, and on demand from the Actions tab. It runs `setupCIWorkspace`
-and then `build`, writes a short test summary on the run's page, and keeps the test report (on
-failure) or the mod jar (on success) for 14 days.
+to `main`, every pull request, and on demand from the Actions tab. It runs `setupDecompWorkspace`
+(the decompiled workspace the dev setup uses, kept in the Actions cache) and then `build`, writes a
+short test summary on the run's page, and keeps the test report (on failure) or the mod jar (on
+success) for 14 days.
+
+After the tests it starts the mod on a dedicated server and stops it again
+(`.github/scripts/server-start-check.py`): ForgeGradle's `runServer` with LOTR and GeckoLib, a new
+world and default configs, with `eula=true` written for it as a 1.7.10 server needs. The run fails
+if the server crashes, does not finish loading within 15 minutes, does not stop and save the world
+after `stop`, or logs a warning or an error from Lost Tales. The run's page lists the Lost Tales
+patches that applied, and a failed start keeps the server logs for 14 days. A server start says
+nothing about the client: screens, drawing and the client patches still need a game client.
 
 The two jars in `libs/` come from a private repository, read with a deploy key, so they are
 never committed here, cached, or uploaded. One-time setup:

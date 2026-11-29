@@ -1,4 +1,5 @@
-# Builds the mod on Java 8 and runs the JUnit tests.
+# Builds the mod on Java 8, runs the JUnit tests, then starts the mod on a
+# dedicated server and stops it again (.github/scripts/server-start-check.py).
 #
 # The build needs two deobfuscated jars in libs/ (LOTR Legacy v36.15 and
 # GeckoLib) that are never committed here. The workflow checks them out from
@@ -81,17 +82,33 @@ jobs:
         with:
           distribution: temurin
           java-version: '8'
-          # Caches ~/.gradle, which holds the Forge workspace. libs/ is in the
-          # checkout, not in ~/.gradle, so the jars never enter the cache.
-          cache: gradle
 
+      # ~/.gradle holds the downloads and the decompiled Forge workspace, which
+      # takes minutes to make. After a change to the build files the last cache
+      # is restored and a new one saved. libs/ is in the checkout, not in
+      # ~/.gradle, so the jars never enter the cache.
+      - name: Restore the Gradle cache
+        if: steps.libs.outputs.available == 'true'
+        uses: actions/cache@v5
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('build.gradle', 'gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: gradle-${{ runner.os }}-
+
+      # The decompiled workspace is the one the dev setup runs on. On the
+      # binary one (setupCIWorkspace) LOTR's EntityPlayer patch leaves two
+      # equal 'this' entries in the class, and the server cannot start. The
+      # game assets are left out, since nothing here draws or plays sound.
       - name: Set up the Forge workspace
         if: steps.libs.outputs.available == 'true'
         run: |
           chmod +x gradlew
-          ./gradlew --stacktrace setupCIWorkspace
+          ./gradlew --stacktrace setupDecompWorkspace -x getAssets -x getAssetsIndex
 
       - name: Build and test
+        id: build
         if: steps.libs.outputs.available == 'true'
         run: ./gradlew --stacktrace build
 
@@ -130,8 +147,8 @@ jobs:
           EOF
 
       - name: Upload the test report
-        if: failure() && steps.libs.outputs.available == 'true'
-        uses: actions/upload-artifact@v4
+        if: failure() && steps.build.outcome == 'failure'
+        uses: actions/upload-artifact@v6
         with:
           name: test-report
           path: |
@@ -140,11 +157,37 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
 
+      # runServer builds build/libs again with dev names, so the jar from the
+      # build is kept apart first.
+      - name: Keep the release jar
+        if: steps.libs.outputs.available == 'true'
+        run: |
+          mkdir -p build/release
+          cp build/libs/*.jar build/release/
+
+      - name: Start a dedicated server
+        id: server
+        if: steps.libs.outputs.available == 'true'
+        timeout-minutes: 25
+        run: python3 .github/scripts/server-start-check.py
+
+      - name: Upload the server logs
+        if: failure() && steps.server.outcome == 'failure'
+        uses: actions/upload-artifact@v6
+        with:
+          name: server-logs
+          path: |
+            eclipse/logs/
+            eclipse/crash-reports/
+            build/server-start/
+          if-no-files-found: ignore
+          retention-days: 14
+
       - name: Upload the mod jar
         if: success() && steps.libs.outputs.available == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: losttales-${{ github.sha }}
-          path: build/libs/*.jar
+          path: build/release/*.jar
           if-no-files-found: error
           retention-days: 14
