@@ -50,6 +50,28 @@ Both LOTR and GeckoLib are hard dependencies. The game will not start without th
   only with `-Dfml.coreMods.load=com.ninuna.losttales.core.LostTalesCorePlugin`. The Gradle run
   tasks add it; a run configuration of your own needs it as a JVM argument.
 
+## Continuous integration
+
+`.github/workflows/build.yml` builds the mod on Java 8 and runs the unit tests on every push
+to `main`, every pull request, and on demand from the Actions tab. It runs `setupCIWorkspace`
+and then `build`, writes a short test summary on the run's page, and keeps the test report (on
+failure) or the mod jar (on success) for 14 days.
+
+The two jars in `libs/` come from a private repository, read with a deploy key, so they are
+never committed here, cached, or uploaded. One-time setup:
+
+1. Create a **private** repository, `NiNuNa/losttales-build-libs` by default (another name goes
+   in a repository variable `LIBS_REPOSITORY`, as `owner/name`).
+2. Put the two jars at its root and push them with git. GitHub's browser upload stops at 25 MB.
+3. Make a key pair with `ssh-keygen -t ed25519 -C losttales-ci -f losttales-ci-key`, pressing
+   Enter at both passphrase prompts (Actions cannot type a passphrase).
+4. In the libraries repository, under **Settings → Deploy keys**, add `losttales-ci-key.pub`
+   and leave write access off.
+5. In this repository, under **Settings → Secrets and variables → Actions**, add a secret
+   `LIBS_SSH_KEY` holding the whole of `losttales-ci-key`. Then delete both key files.
+
+Pull requests from forks cannot read the secret, so their runs skip the build with a warning.
+
 ## Notes
 
 The mod ships a coremod, so a few classes are patched at load time rather than through

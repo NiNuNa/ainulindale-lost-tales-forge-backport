@@ -1,0 +1,150 @@
+# Builds the mod on Java 8 and runs the JUnit tests.
+#
+# The build needs two deobfuscated jars in libs/ (LOTR Legacy v36.15 and
+# GeckoLib) that are never committed here. The workflow checks them out from
+# a private repository with a read-only deploy key, copies them into libs/
+# for the build, and never caches or uploads them. The README's "Continuous
+# integration" section has the one-time setup.
+
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build and test (Java 8)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      # Gradle 4.6 runs the build in the client JVM under --no-daemon.
+      GRADLE_OPTS: -Xmx3g -Dorg.gradle.daemon=false
+
+    steps:
+      - name: Check out the mod
+        uses: actions/checkout@v5
+
+      # Secrets never reach pull requests from forks, so those skip the build
+      # with a warning. Anywhere else a missing key is a setup fault.
+      - name: Check access to the build libraries
+        id: libs
+        env:
+          LIBS_SSH_KEY: ${{ secrets.LIBS_SSH_KEY }}
+          FROM_FORK: ${{ github.event.pull_request.head.repo.fork }}
+        run: |
+          if [ -n "$LIBS_SSH_KEY" ]; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          elif [ "$FROM_FORK" = "true" ]; then
+            echo "::warning::Pull requests from forks cannot read the LOTR and GeckoLib jars, so the build is skipped."
+            echo "available=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "::error::The LIBS_SSH_KEY secret is not set. See \"Continuous integration\" in the README."
+            exit 1
+          fi
+
+      - name: Fetch the LOTR and GeckoLib jars
+        if: steps.libs.outputs.available == 'true'
+        uses: actions/checkout@v5
+        with:
+          repository: ${{ vars.LIBS_REPOSITORY || 'NiNuNa/losttales-build-libs' }}
+          ssh-key: ${{ secrets.LIBS_SSH_KEY }}
+          path: .build-libs
+          persist-credentials: false
+
+      - name: Put the jars in libs/
+        if: steps.libs.outputs.available == 'true'
+        run: |
+          mkdir -p libs
+          shopt -s nullglob
+          jars=(.build-libs/*.jar)
+          if [ ${#jars[@]} -eq 0 ]; then
+            echo "::error::The libraries repository has no jars at its root."
+            exit 1
+          fi
+          cp "${jars[@]}" libs/
+          rm -rf .build-libs
+          ls -l libs/
+
+      - name: Set up Java 8
+        if: steps.libs.outputs.available == 'true'
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '8'
+          # Caches ~/.gradle, which holds the Forge workspace. libs/ is in the
+          # checkout, not in ~/.gradle, so the jars never enter the cache.
+          cache: gradle
+
+      - name: Set up the Forge workspace
+        if: steps.libs.outputs.available == 'true'
+        run: |
+          chmod +x gradlew
+          ./gradlew --stacktrace setupCIWorkspace
+
+      - name: Build and test
+        if: steps.libs.outputs.available == 'true'
+        run: ./gradlew --stacktrace build
+
+      - name: Summarise the test results
+        if: always() && steps.libs.outputs.available == 'true'
+        run: |
+          python3 - <<'EOF'
+          import glob, os
+          import xml.etree.ElementTree as ET
+
+          tests = failures = errors = skipped = 0
+          failed = []
+          for path in sorted(glob.glob("build/test-results/test/*.xml")):
+              suite = ET.parse(path).getroot()
+              tests += int(suite.get("tests", 0))
+              failures += int(suite.get("failures", 0))
+              errors += int(suite.get("errors", 0))
+              skipped += int(suite.get("skipped", 0))
+              for case in suite.iter("testcase"):
+                  if case.find("failure") is not None or case.find("error") is not None:
+                      failed.append(case.get("classname", "") + "." + case.get("name", ""))
+
+          lines = ["### Tests", ""]
+          if tests == 0:
+              lines.append("No test results were written.")
+          else:
+              passed = tests - failures - errors - skipped
+              lines.append(f"{passed} passed, {failures + errors} failed, {skipped} skipped, of {tests}.")
+              if failed:
+                  lines += ["", "Failed:", ""]
+                  lines += [f"- `{name}`" for name in failed[:50]]
+                  if len(failed) > 50:
+                      lines.append(f"- and {len(failed) - 50} more")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+              summary.write("\n".join(lines) + "\n")
+          EOF
+
+      - name: Upload the test report
+        if: failure() && steps.libs.outputs.available == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-report
+          path: |
+            build/reports/tests/test/
+            build/test-results/test/
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Upload the mod jar
+        if: success() && steps.libs.outputs.available == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: losttales-${{ github.sha }}
+          path: build/libs/*.jar
+          if-no-files-found: error
+          retention-days: 14
