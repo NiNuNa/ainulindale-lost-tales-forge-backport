@@ -9,7 +9,7 @@
 <img src="https://img.shields.io/badge/Minecraft-1.7.10-6b8f3a?style=flat&labelColor=2d1e2f" alt="Minecraft 1.7.10">
 <img src="https://img.shields.io/badge/Forge-10.13.4.1614-c86432?style=flat&labelColor=2d1e2f" alt="Forge 10.13.4.1614">
 <img src="https://img.shields.io/badge/requires-LOTR%20Legacy%20v36.15-c8a04a?style=flat&labelColor=2d1e2f" alt="Requires LOTR Legacy v36.15">
-<img src="https://img.shields.io/badge/version-0.1.3-8a6fa8?style=flat&labelColor=2d1e2f" alt="Version 0.1.3">
+<a href="https://github.com/NiNuNa/ainulindale-lost-tales-forge-backport/releases/latest"><img src="https://img.shields.io/github/v/release/NiNuNa/ainulindale-lost-tales-forge-backport?sort=semver&label=version&style=flat&labelColor=2d1e2f&color=8a6fa8" alt="Latest version"></a>
 
 </div>
 
@@ -19,7 +19,8 @@ Lost Tales is built for roleplay servers. It adds characters you create and play
 fellowships, quests, a chat system with channels, map and HUD tools, an accessory slot,
 a third-person camera, and some Middle-earth content of its own.
 
-Still in development. Features and behaviour can change between releases.
+Still in alpha. Features and behaviour can change between releases, and an update can need a
+new world.
 
 ## Requirements
 
@@ -72,9 +73,17 @@ never committed here, cached, or uploaded. One-time setup:
 
 Pull requests from forks cannot read the secret, so their runs skip the build with a warning.
 
+## Versions and releases
+
+Versions follow X.Y.Z. X goes to 1 when the mod leaves beta, Y goes up for bigger updates and Z
+for small changes and fixes. Until 1.0.0 anything can still change.
+
+Releases are made from git tags (`v0.2.0`). Builds in between are dev builds like
+`0.2.1-dev.3+1a2b3c4`.
+
+Every change goes into `main` through a pull request.
+
 ## Notes
 
 The mod ships a coremod, so a few classes are patched at load time rather than through
 Forge events. That ties it fairly closely to the LOTR version it was built against.
-
-Current version: 0.1.3
